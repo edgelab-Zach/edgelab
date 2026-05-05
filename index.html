@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EdgeLab · Pullback Allocator</title>
+
+<meta name="description" content="Position sizing companion for the EdgeLab Pullback Indicator. Pick from S&P 500 top 20, set capital, deploy on every alert with confidence." />
+<meta property="og:title" content="EdgeLab · Pullback Allocator" />
+<meta property="og:description" content="Know exactly how much to buy when your indicator fires." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M3 14L8 6L11 11L17 4" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Edge<span class="accent">Lab</span></div>
+    </div>
+    <span class="brand-tag">Pullback Allocator</span>
+  </div>
+  <div class="top-meta">
+    <div class="live-pill"><span class="live-dot"></span><span>S&P 500 · TOP 20</span></div>
+    <div id="dateLabel">—</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Position Sizing Companion</div>
+      <h1 class="headline">When the alert fires,<br><em>know your size.</em></h1>
+      <p class="hero-sub">Your EdgeLab indicator tells you <strong>when</strong> to buy. This tool tells you <strong>how much</strong>. Pick stocks from the S&P 500 top 20, set your capital, and get exact dollar amounts and share counts for every tier — so the moment your alert pops, you act with zero hesitation.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">5</div><div class="lbl">Stock Slots</div></div>
+        <div class="hero-stat"><div class="num">5</div><div class="lbl">Entry Tiers</div></div>
+        <div class="hero-stat"><div class="num">0</div><div class="lbl">Hesitation</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 500 340" width="100%" height="100%">
+        <defs>
+          <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4ff3d" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#d4ff3d" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#1f1f1f" stroke-width="1">
+          <line x1="0" y1="60" x2="500" y2="60"/>
+          <line x1="0" y1="130" x2="500" y2="130"/>
+          <line x1="0" y1="200" x2="500" y2="200"/>
+          <line x1="0" y1="270" x2="500" y2="270"/>
+        </g>
+        <path d="M 0 80 L 50 70 L 90 90 L 130 60 L 170 75 L 210 50 L 250 180 L 290 220 L 330 250 L 360 230 L 390 190 L 420 140 L 450 90 L 500 70" 
+              stroke="#d4ff3d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 0 80 L 50 70 L 90 90 L 130 60 L 170 75 L 210 50 L 250 180 L 290 220 L 330 250 L 360 230 L 390 190 L 420 140 L 450 90 L 500 70 L 500 340 L 0 340 Z" 
+              fill="url(#grad1)"/>
+        <line x1="0" y1="50" x2="500" y2="50" stroke="#d4ff3d" stroke-width="1" stroke-dasharray="3,4" opacity="0.5"/>
+        <text x="6" y="44" fill="#d4ff3d" font-family="JetBrains Mono" font-size="9" opacity="0.7">ATH</text>
+        <g>
+          <circle cx="250" cy="180" r="6" fill="#0a0a0a" stroke="#d4ff3d" stroke-width="2"/>
+          <text x="260" y="175" fill="#9a948a" font-family="JetBrains Mono" font-size="9">L2 -15%</text>
+          <circle cx="290" cy="220" r="6" fill="#0a0a0a" stroke="#d4ff3d" stroke-width="2"/>
+          <text x="300" y="215" fill="#9a948a" font-family="JetBrains Mono" font-size="9">L3 -20%</text>
+          <circle cx="330" cy="250" r="7" fill="#d4ff3d"/>
+          <text x="340" y="245" fill="#d4ff3d" font-family="JetBrains Mono" font-size="9" font-weight="700">L4 -30%</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- TOP 20 -->
+<section>
+  <div class="shell" style="padding:0">
+    <div class="section-head">
+      <div>
+        <div class="section-title">
+          <span class="num">/ 01 — UNIVERSE</span>
+          Top 20 by S&P 500 Weight
+        </div>
+      </div>
+      <div class="section-desc">The largest, most fundamentally-sound names in the index. These are what the EdgeLab strategy runs best on — high liquidity, real earnings, structural demand. Click to add to a calculator slot.</div>
+    </div>
+    <div class="tickers" id="tickers"></div>
+  </div>
+</section>
+
+<!-- CAPITAL + CALC -->
+<section>
+  <div class="shell" style="padding:0">
+    <div class="section-head">
+      <div>
+        <div class="section-title">
+          <span class="num">/ 02 — DEPLOYMENT</span>
+          Capital Allocator
+        </div>
+      </div>
+      <div class="section-desc">Set total capital and let the allocator divide it across your picks. Each slot shows the next tier's exact buy size — and tracks which alerts you've already acted on.</div>
+    </div>
+
+    <div class="capital-bar">
+      <div class="capital-input">
+        <label>Total Capital</label>
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <span style="font-family:'Fraunces',serif;font-size:32px;color:var(--ink-faint)">$</span>
+          <input type="text" id="totalCapital" class="big-input" value="100,000" />
+        </div>
+      </div>
+      <div class="capital-info">
+        <div class="capital-stat">
+          <div class="lbl">Slots Filled</div>
+          <div class="val" id="slotsFilled">0 / 5</div>
+        </div>
+        <div class="capital-stat">
+          <div class="lbl">Per Stock</div>
+          <div class="val edge" id="perStock">$20,000</div>
+        </div>
+        <div class="capital-stat">
+          <div class="lbl">Deployed</div>
+          <div class="val" id="totalAllocated">$0</div>
+        </div>
+        <div class="capital-stat">
+          <div class="lbl">Cash Available</div>
+          <div class="val" id="cashReserve">$100,000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-grid" id="calcGrid"></div>
+  </div>
+</section>
+
+<!-- STOCK PICKER MODAL -->
+<div class="modal-bg" id="pickerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <input type="text" class="modal-search" id="modalSearch" placeholder="Search ticker or company…"/>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-list" id="modalList"></div>
+  </div>
+</div>
+
+<!-- TIER EDITOR MODAL -->
+<div class="tier-editor" id="tierEditor">
+  <div class="tier-editor-modal">
+    <div class="tier-editor-head">
+      <div>
+        <div class="tier-editor-title" id="tierEditorTitle">Customize Tiers</div>
+        <div style="font-size:12px;color:var(--ink-dim);margin-top:4px" id="tierEditorSub">—</div>
+      </div>
+      <button class="modal-close" id="tierEditorClose">×</button>
+    </div>
+    <div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-faint);font-weight:600;margin-bottom:10px">ENTRY TIERS · % drop from ATH → % of stock capital deployed</div>
+      <div id="entryTierRows"></div>
+      <button class="btn btn-ghost" id="addEntryTier" style="margin-top:8px;font-size:11px">+ Add Tier</button>
+      <div class="tier-warn" id="entrySum"></div>
+    </div>
+    <div class="tier-editor-actions">
+      <button class="btn btn-ghost" id="resetTiers">Reset to Default</button>
+      <button class="btn btn-primary" id="saveTiers">Save Tiers</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="lock">"In a bear market, the disciplined inherit the next bull."</div>
+  <div>EdgeLab · Pullback Allocator · For educational purposes. Not financial advice.</div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
